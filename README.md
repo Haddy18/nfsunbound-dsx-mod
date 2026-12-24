@@ -30,9 +30,13 @@ Everything switches off in menus, on pause, while loading and when standing
 still, and the triggers return to your DSX profile. The lightbar also goes back
 to your DSX profile in menus, on pause and while loading.
 
+> **Store support:** this mod is only implemented for the **EA app** version of
+> the game. The **Steam** version is not supported yet; see
+> [#1](https://github.com/Haddy18/nfsunbound-dsx-mod/issues/1).
+
 ## Requirements
 
-- Need for Speed Unbound PC (`NeedForSpeedUnbound.exe`).
+- Need for Speed Unbound on PC (**EA app**, `NeedForSpeedUnbound.exe`).
 - An ASI loader in the game folder: `dinput8.dll` next to `NeedForSpeedUnbound.exe`
   (for example [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader),
   x64 build). The `dinput8.dll` that ships with the NFS Heat mod is 32-bit and
