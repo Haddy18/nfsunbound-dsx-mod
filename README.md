@@ -30,13 +30,14 @@ Everything switches off in menus, on pause, while loading and when standing
 still, and the triggers return to your DSX profile. The lightbar also goes back
 to your DSX profile in menus, on pause and while loading.
 
-> **Store support:** this mod is only implemented for the **EA app** version of
-> the game. The **Steam** version is not supported yet; see
-> [#1](https://github.com/Haddy18/nfsunbound-dsx-mod/issues/1).
+> **Store support:** the **EA app** and **Steam** versions of the game are
+> supported. Both ship the same `NeedForSpeedUnbound.exe` (v1.0.8.2549, same
+> SHA-256), so the detection map and the scan work on both.
 
 ## Requirements
 
-- Need for Speed Unbound on PC (**EA app**, `NeedForSpeedUnbound.exe`).
+- Need for Speed Unbound on PC (**EA app** or **Steam**,
+  `NeedForSpeedUnbound.exe` v1.0.8.2549).
 - An ASI loader in the game folder: `dinput8.dll` next to `NeedForSpeedUnbound.exe`
   (for example [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader),
   x64 build). The `dinput8.dll` that ships with the NFS Heat mod is 32-bit and
@@ -56,7 +57,8 @@ to your DSX profile in menus, on pause and while loading.
 1. Download `nfsunbound-dsx-0.2.0.zip` from the
    [NexusMods page](https://www.nexusmods.com/needforspeedunbound/mods/688) or
    the [releases page](https://github.com/Haddy18/nfsunbound-dsx-mod/releases).
-2. Copy these files into `...\Need for Speed Unbound\scripts\`:
+2. Copy these files into `...\Need for Speed Unbound\scripts\` (on Steam, the
+   game folder is `steamapps\common\Excalibur`):
    - `NFSUnboundDualSenseTriggers.asi`
    - `NFSUnboundDSXHelper.exe`
    - `NFSUnboundDualSenseTriggers.ini`
