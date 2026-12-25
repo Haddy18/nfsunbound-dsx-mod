@@ -50,6 +50,20 @@ from `E` changes between sessions; do not hardcode it.
 
 Wheel radius for slip: `1 / 2.27 = 0.441 m` (`WheelRadiusMm=441`).
 
+## Police pursuit state
+
+The pursuit light reads one module byte on `NeedForSpeedUnbound.exe`
+v1.0.8.2549 (the module always loads at `0x140000000`, no ASLR):
+
+| Address | Value |
+|---|---|
+| `0x14553bc94` (module offset `0x553bc94`) | `0` free roam, `1` police pursuit active |
+
+The byte turns to `1` during a pursuit and returns to `0` when the pursuit
+ends (escaped or busted). If the read fails, the pursuit light stays off. The
+safe zone after losing the police is not handled yet: the light returns to the
+normal driving colours when this flag clears.
+
 ## Notes
 
 - The engine block's fields at `P+0x88..P+0x138` are pointers or small flags

@@ -25,6 +25,7 @@ can be changed in `NFSUnboundDualSenseTriggers.ini` without a rebuild.
 | Gear change | a short blip on both triggers |
 | Impacts, wheelspin, wheel lock, gear change, engine | haptics (rumble on a pad without haptics) |
 | Lightbar | blue cruising or standing still, green to yellow to red while accelerating with RPM, red braking, red/white blink at the rev limiter |
+| Lightbar, police pursuit | flashes red/blue while a pursuit is active; the normal driving light returns when it ends |
 
 Everything switches off in menus, on pause, while loading and when standing
 still, and the triggers return to your DSX profile. The lightbar also goes back
@@ -54,7 +55,7 @@ to your DSX profile in menus, on pause and while loading.
 
 ## Install
 
-1. Download `nfsunbound-dsx-0.2.0.zip` from the
+1. Download `nfsunbound-dsx-0.3.0.zip` from the
    [NexusMods page](https://www.nexusmods.com/needforspeedunbound/mods/688) or
    the [releases page](https://github.com/Haddy18/nfsunbound-dsx-mod/releases).
 2. Copy these files into `...\Need for Speed Unbound\scripts\` (on Steam, the
@@ -68,12 +69,16 @@ To remove the mod, delete the three files from `scripts`.
 
 ## Verify
 
-- `scripts\NFSUnboundDualSenseTriggers.log`: says the DSX queue is ready, the
-  helper started, whether the car block and the wheel scalar were found
-  (`car data found`, `wheel scalar`), and whether packets are sent.
 - `%LOCALAPPDATA%\nfsunbound-dsxhelper.log`: says pipe or UDP, DSX replies and
   diagnostics.
 - DSX Settings → Networking live feed shows packets from `nfsunbound-dsx`.
+
+There is no log file by default. With `LogTelemetry=1` in the ini,
+`scripts\NFSUnboundDualSenseTriggers.log` says that the DSX queue is ready and
+that the helper started, whether the car block and the wheel scalar were found
+(`car data found`, `wheel scalar`), each lightbar change, the pursuit changes
+(`pursuit: valid=1 pursuit=1`) and whether packets are sent, plus the car data
+and the chosen effects twice a second.
 
 ## Settings
 
@@ -86,8 +91,9 @@ colours and the telemetry log (`LogTelemetry=1` writes the car data and the
 chosen effects to `NFSUnboundDualSenseTriggers.log` twice a second).
 `[Lightbar]` holds the lightbar on/off switch, brightness, the colours
 (`IdleColor`, `AccelLowColor`, `AccelMidColor`, `AccelHighColor`, `BrakeColor`,
-`LimiterColor`, `LimiterBlinkColor`) as `R,G,B` and the limiter blink
-(`LimiterBlink`, `LimiterBlinkHz`).
+`LimiterColor`, `LimiterBlinkColor`, `PursuitColorA`, `PursuitColorB`) as
+`R,G,B`, the limiter blink (`LimiterBlink`, `LimiterBlinkHz`) and the pursuit
+flash (`PursuitEnabled`, `PursuitBlinkHz`).
 
 The strengths are: trigger resistance is 1-8
 (`MinResistance`/`MaxResistance` 1..4 on R2, 1..7 on L2, wheelspin +3, wheel
@@ -140,7 +146,7 @@ handbrake, gear, speed copies) are in
 
 ```bash
 ./build.sh              # -> build/NFSUnboundDualSenseTriggers.asi and build/NFSUnboundDSXHelper.exe
-./package.sh 0.2.0      # -> dist/nfsunbound-dsx-0.2.0.zip
+./package.sh 0.3.0      # -> dist/nfsunbound-dsx-0.3.0.zip
 ```
 
 Needs MinGW-w64 (`x86_64-w64-mingw32-g++` and `x86_64-w64-mingw32-gcc`), for
@@ -157,8 +163,10 @@ example: `winget install BrechtSanders.WinLibs.POSIX.UCRT`.
   the game starts.
 - While accelerating, the lightbar colour is interpolated from green at low
   RPM to yellow in the middle and red at the redline, and it blinks between
-  red and white at the rev limiter. The colour changes are sent at most 30
-  times a second to keep the gradient smooth.
+  red and white at the rev limiter. During a police pursuit it flashes between
+  `PursuitColorA` and `PursuitColorB`; when the pursuit ends, the normal
+  driving colours return. The colour changes are sent at most 30 times a
+  second to keep the gradient smooth.
 - The helper sends `TriggerUpdate`, `Haptics` and `RGBUpdate` packets to DSX
   through the mod pipe (`\\.\pipe\DSX.Mod.v1`) and falls back to UDP with the
   port from `DSX_UDP_PortNumber.txt` (6969 by default). On a pad without haptics
@@ -196,7 +204,7 @@ The [Verify](#verify) section lists the lines a healthy session shows.
 
 ```bash
 ./build.sh              # -> build/...asi and build/...exe
-./package.sh 0.2.0      # -> dist/...zip (release and source)
+./package.sh 0.3.0      # -> dist/...zip (release and source)
 ```
 
 Needs MinGW-w64 (`x86_64-w64-mingw32-g++` and `x86_64-w64-mingw32-gcc`), for
