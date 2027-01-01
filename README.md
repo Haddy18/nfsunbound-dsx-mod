@@ -45,7 +45,7 @@ still, and the triggers and lightbar return to your DSX profile.
 
 ## Install
 
-1. Download `nfsunbound-dsx-0.2.0.zip` from the
+1. Download `nfsunbound-dsx-0.2.1.zip` from the
    [NexusMods page](https://www.nexusmods.com/needforspeedunbound/mods/688) or
    the [releases page](https://github.com/Haddy18/nfsunbound-dsx-mod/releases).
 2. Copy these files into `...\Need for Speed Unbound\scripts\` (on Steam, the
